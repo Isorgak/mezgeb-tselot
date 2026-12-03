@@ -1,0 +1,10 @@
+# Mezgeb Tselot development instructions
+
+- Work inside this repository. Inspect the worktree, refs, and configured remote before Git operations. Preserve existing work. The owner performs commits, pushes and production deployment, manages credentials, and gives final content and release approval. Obtain explicit authorization for destructive operations. Keep changes local until owner handoff.
+- Build a free and accessible Catholic prayer library with Tigrinya as the primary language and support for correctly tagged Ge’ez and English. Preserve Eritrean Catholic traditions. Keep the architecture reusable across independent collections and content types. Keep other projects outside this scope.
+- Treat original prayer text as canonical. Preserve spelling, punctuation, order and provenance. Record proposed edits and uncertainties for owner and native-language review. Distinguish official liturgy from private devotion and require evidence for endorsement claims.
+- Keep private source files, prototype artifacts, draft records and review notes outside Git and deployable output. Import only owner-approved and rights-cleared records and assets into public builds. Default to withholding any item with unresolved status. Inspect the staged paths before handoff.
+- Keep the public app static and read-only for the first release. Keep content access behind a typed interface, validate release inputs and use safe structured text blocks. Serve actual approved media with clear labels and explicit user playback.
+- Keep preferences, bookmarks and progress on-device with a clear reset. Collect no prayer intentions or sensitive activity. Require owner approval for analytics.
+- Check UTF-8 and Ethiopic rendering, keyboard access, focus, contrast, zoom, mobile layouts, direct URLs and build performance. Verify the relevant changes locally and label unverified acceptance checks. Update the docs when build, content or release contracts change.
+- Use the [roadmap](docs/roadmap.md) for phase scope. Treat attached briefs as reference material and follow the owner’s active request for what to execute.

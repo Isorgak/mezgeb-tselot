@@ -1,0 +1,41 @@
+# Preserve the private V2 review copy outside the Git index.
+/build.py
+/catalogue.css
+/catalogue.js
+/content.json
+/template.html
+/index.html
+/mary.jpg
+/cover.jpg
+/resources/
+/private/
+/content/drafts/
+/content/review/
+/content/source/
+*.zip
+
+# Dependencies, builds and test output
+node_modules/
+.next/
+out/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+*.log
+__pycache__/
+*.pyc
+
+# Local settings and credentials
+.env*
+!.env.example
+.dev.vars*
+.wrangler/
+*.pem
+*.key
+*.pfx
+/credentials/
+.DS_Store
+Thumbs.db
+/novena.js
