@@ -1,6 +1,6 @@
 # MT-NOVENA-01 implementation and source map
 
-Run `python build.py` from the repository root, then `python -m http.server 8080 --bind 127.0.0.1`. At the loopback origin, `/#novena/mary-undoer-of-knots` opens the history, `/#novena/mary-undoer-of-knots/9` opens continuous reading and `/#novena/mary-undoer-of-knots/9/step/1` opens Prayer Mode. Keep the generated review build private.
+The restored review application now lives under `private/review/`. From the repository root, use `python private/review/build.py` to rebuild it, then `python -m http.server 8080 --bind 127.0.0.1 --directory private/review`. At the loopback origin, `/#novena/mary-undoer-of-knots` opens the history, `/#novena/mary-undoer-of-knots/9` opens continuous reading and `/#novena/mary-undoer-of-knots/9/step/1` opens Prayer Mode. Keep the generated review build private.
 
 ## Original PDF
 

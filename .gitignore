@@ -1,28 +1,16 @@
-# Preserve the private V2 review copy outside the Git index.
-/build.py
-/catalogue.css
-/catalogue.js
-/content.json
-/template.html
-/index.html
-/mary.jpg
-/cover.jpg
-/resources/
+# Private review workspace, editorial source, and archives
 /private/
 /content/drafts/
 /content/review/
 /content/source/
 *.zip
 
-# Dependencies, builds and test output
+# Generated output and tooling
+/out/
 node_modules/
-.next/
-out/
-dist/
 coverage/
 playwright-report/
 test-results/
-*.tsbuildinfo
 *.log
 __pycache__/
 *.pyc
@@ -38,4 +26,3 @@ __pycache__/
 /credentials/
 .DS_Store
 Thumbs.db
-/novena.js

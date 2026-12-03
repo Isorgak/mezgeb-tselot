@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 2,
+  "language": "ti",
+  "categories": [
+    {
+      "id": "novena",
+      "title": "ጸሎተ ታስዕቲ",
+      "englishTitle": "Novenas",
+      "icon": "◷"
+    },
+    {
+      "id": "marian",
+      "title": "ጸሎታት ማርያም",
+      "englishTitle": "Marian prayers",
+      "icon": "♡"
+    },
+    {
+      "id": "daily",
+      "title": "ዕለታዊ ጸሎታት",
+      "englishTitle": "Daily prayers",
+      "icon": "☀"
+    },
+    {
+      "id": "rosary",
+      "title": "መቑጸርያ",
+      "englishTitle": "Rosary",
+      "icon": "◉"
+    },
+    {
+      "id": "bible",
+      "title": "ቅዱስ መጽሓፍ",
+      "englishTitle": "Holy Bible",
+      "icon": "▤"
+    },
+    {
+      "id": "saints",
+      "title": "ጸሎታት ቅዱሳን",
+      "englishTitle": "Saints",
+      "icon": "✦"
+    },
+    {
+      "id": "books",
+      "title": "መጻሕፍቲ ጸሎት",
+      "englishTitle": "Prayer books",
+      "icon": "▤"
+    },
+    {
+      "id": "season",
+      "title": "ጸሎታት እዋናት",
+      "englishTitle": "Liturgical seasons",
+      "icon": "◷"
+    },
+    {
+      "id": "family",
+      "title": "ጸሎታት ስድራ ቤት",
+      "englishTitle": "Family prayers",
+      "icon": "♡"
+    },
+    {
+      "id": "resources",
+      "title": "መወከሲታት",
+      "englishTitle": "Spiritual resources",
+      "icon": "▧"
+    },
+    {
+      "id": "audio",
+      "title": "ጸሎታት ብድምጺ",
+      "englishTitle": "Audio prayers",
+      "icon": "♫"
+    },
+    {
+      "id": "video",
+      "title": "ቪድዮ",
+      "englishTitle": "Video",
+      "icon": "▷"
+    },
+    {
+      "id": "images",
+      "title": "ስእልታት",
+      "englishTitle": "Sacred images",
+      "icon": "▧"
+    }
+  ],
+  "entries": [],
+  "collections": [],
+  "assets": {}
+}

@@ -17,3 +17,5 @@ The JSON contains 8 entries, 13 categories and 1 collection. All eight entries, 
 | `resources/mary-undoer-of-knots.docx` | `e03e4df95d6efdc5ea364d29efeb12f4bcf13f1d1828088ece8dae9f3bb0536a` |
 
 Keep the source private while resolving publication permissions, verifying the 2014 source, proofreading Tigrinya labels and transcription, and addressing the small untranscribed cover text. Map each legacy ID, source page and ordered text block during migration. Compare the migrated text and ordering against the source, with explicit review for any differences and any referenced prayer whose text is missing. Record owner approval and rights scope per entry and asset, including permitted downloads and reuse. Export only cleared records and linked assets. MTP-00 inventories the baseline. The record-by-record migration and source comparison belong to MTP-01.
+
+The restored Novena review copy now lives in `private/review/`. The current public manifest has no cleared entries or assets. See the [restoration and source map](novena-restoration.md) for the latest private review state.

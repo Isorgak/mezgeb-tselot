@@ -1,19 +1,17 @@
-# Architecture and stack
+# Architecture and release inputs
 
-Use stable Next.js App Router, React, strict TypeScript, CSS design tokens, Zod, Vitest and Playwright. Pin the compatible package versions with an npm lockfile when the app is scaffolded. Node 24.19.0 is the project baseline, matching the installed version. Use Next.js static export and Cloudflare Pages for the public read-only site. Generate detail paths with `generateStaticParams`, test trailing-slash URLs and 404 behavior, and prepare image sizes at build time. The public export needs no server application or database. [Next.js static export](https://nextjs.org/docs/app/guides/static-exports) · [Cloudflare Pages static Next.js guide](https://developers.cloudflare.com/pages/framework-guides/nextjs/deploy-a-static-nextjs-site/)
+The public application is a static HTML, CSS and JavaScript site. It reuses the existing catalogue and guided Novena readers through their hash routes. The Python standard-library builder assembles the application and public dataset into `out/index.html`. Explicitly approved media is copied as separate files under `out/assets/`. A Cloudflare Pages deployment needs no server application, npm install, Python packages or runtime credentials.
 
-| Planned path | Responsibility |
-| --- | --- |
-| `app/` | Home, library, category, prayer, novena/day, collection, book, resource, search, saved and information routes |
-| `components/` | Shared layout, catalogue, resource views and accessible reader controls |
-| `lib/content/` | Typed content repository and schema validation |
-| `lib/search/` | Approved-only search projection with exact-title ranking and derived spelling normalization |
-| `lib/storage/` | Asset resolution by stable key |
-| `lib/preferences/` | Versioned device-local reading preferences and progress |
-| `content/approved/`, `public/assets/` | Cleared public inputs only |
-| `scripts/`, `tests/` | Import, validation, release, artifact audit and verification |
-| `docs/` | Decisions, migration, release and acceptance records |
+## Content contract
 
-Use stable IDs, independent slugs and versioned revisions. Model language, rite, categories, related entries, collection membership, ordered safe text blocks and source page references independently. Model resource metadata separately from entry type. Novenas use reusable shared steps plus day-specific sequences, and books use sections with stable anchors. Keep private provenance and review evidence outside the public data projection. Validate referential integrity across the entire release.
+`content/approved/library.json` contains the schema version, Tigrinya primary language, categories, collections, entries and an asset manifest. It currently has categories and zero approved entries, collections or assets. The catalogue provides the empty state from those counts.
 
-Generate deterministic public inputs from approved records and assets. Build pages and search from those inputs and audit the output for unapproved files, content and routes. Keep canonical text intact while deriving NFC and editorially reviewed spelling variants for searching. Prefer static HTML, compact mobile lists, keyboard-accessible reading controls and minimal client JavaScript. Split large search indexes by need and lazy-load approved media. Future private publishing may use Workers and object storage after assessing needs and cost, behind the same content interfaces.
+Content and collection entries require `editorialStatus: "approved"` and `rightsStatus: "cleared"`. Preserve stable IDs, type, category and collection associations, source attribution, nested prayer references and ordered text blocks. The Novena reader uses the configured step and block lists, with shared text and per-day overrides. Retain historical IDs when publishing cleared records so existing hash routes can resolve. The private reader also uses these IDs for device-local favorites and progress.
+
+To publish a reviewed file, copy only the cleared version to `content/approved/assets/`, use its filename in the release record, and add a matching manifest item with both approval statuses and the file’s SHA-256. The build checks file paths, the asset allowlist, checksums and the Pages per-file size limit. It reads and emits only referenced assets. Keep editorial evidence, source copies, provisional cover transcription and permissions correspondence in private storage. A successful build confirms the manifest contract. The owner determines whether the underlying rights and editorial claims are accurate before staging public files.
+
+## Private review
+
+`private/review/` holds the previous local app with the original and expanded source materials. It is absent from the public clone and build. The local content manager remains available only in that review app. The public browser uses local storage for reader preferences, bookmarks and progress.
+
+Next.js was proposed in MTP-00. The implemented release path uses the existing static reader to avoid a framework migration during repository separation. Reassess framework and storage choices when route-level indexing, public catalogue size or private editorial workflow warrants it.
