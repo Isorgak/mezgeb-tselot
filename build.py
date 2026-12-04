@@ -109,6 +109,8 @@ def assemble(root):
         "CATALOGUE_CSS": (site / "catalogue.css").read_text(encoding="utf-8"),
         "CATALOGUE_JS": (site / "catalogue.js").read_text(encoding="utf-8"),
         "NOVENA_JS": (site / "novena.js").read_text(encoding="utf-8"),
+        "DESIGN_CSS": (site / "design.css").read_text(encoding="utf-8"),
+        "DESIGN_JS": (site / "design.js").read_text(encoding="utf-8"),
         "CONTENT": script_json(data),
         "FILES": script_json(file_urls),
     }

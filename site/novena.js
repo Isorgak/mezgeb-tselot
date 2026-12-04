@@ -24,7 +24,7 @@ const renderArchiveBlocks = (blocks, heading = 'h3') => blocks.map(block =>
 
 function dayChooser(entry, current) {
   return `<nav class="day-buttons novena-days" aria-label="Choose a novena day">
-    ${entry.days.map(day => `<a href="${novenaURL(entry, day.day)}" aria-label="${esc(day.title)}${completed(entry).includes(day.day) ? ', completed' : ''}"${day.day === current ? ' aria-current="page"' : ''}>${day.day}${completed(entry).includes(day.day) ? ' ✓' : ''}</a>`).join('')}
+    ${entry.days.map(day => `<a href="${novenaURL(entry, day.day + (location.hash.includes('/step/') ? '/step/1' : ''))}" aria-label="${esc(day.title)}${completed(entry).includes(day.day) ? ', completed' : ''}"${day.day === current ? ' aria-current="page"' : ''}>${day.day}${completed(entry).includes(day.day) ? ' ✓' : ''}</a>`).join('')}
   </nav>`;
 }
 
@@ -68,9 +68,9 @@ function novenaDetail(entry, part, prayerId) {
     <header class="reader-panel novena-intro">${assetImage(detail.artwork,'',entry.title)}
       <div><p class="tag">${entry.days.length} መዓልታት</p><h1>${esc(entry.title)}</h1>
       <p lang="en">${esc(entry.englishTitle)}</p><p lang="en">${esc(detail.description)}</p>
-      <div class="actions">${aBtn(novenaURL(entry, entry.days[0].day), 'ጀምር · Start')}
+      <div class="actions">${aBtn(novenaURL(entry, entry.days[0].day + '/step/1'), 'ጀምር · Start')}
       ${point || completed(entry).length ? aBtn(novenaURL(entry, resumed), 'ቀጽል · Continue', 'secondary') : ''}
-      <button data-share>Share</button></div></div></header>
+      ${point || completed(entry).length ? '<button data-reset-novena="'+esc(entry.id)+'">Reset novena progress</button>' : ''}</div></div></header>
     <nav class="novena-sections" aria-label="Novena sections">${NOVENA_SECTIONS.map(([key, label]) =>
       `<a href="${novenaURL(entry, key)}"${key === section ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
     <article class="reader-panel" id="novena-section" tabindex="-1">${content[section]()}</article></div>`;
@@ -106,11 +106,16 @@ function guidedNovena(entry, dayNumber, mode, stepNumber) {
   main.innerHTML = `<div class="reader">${tools(entry)}
     <header class="reader-panel novena-day-header"><a href="${novenaURL(entry)}">${esc(entry.title)}</a>
     <h1 tabindex="-1">${esc(day.title)}</h1>${dayChooser(entry, day.day)}
-    <div class="actions"><a class="secondary" href="${novenaURL(entry, 'preparation')}">ኣደጋግማ</a>
+    <label class="day-progress"><span lang="en">${completed(entry).length} of ${entry.days.length} days completed</span>
+      <progress value=${completed(entry).length} max=${entry.days.length}></progress></label>
+    <div class="actions">${aBtn(novenaURL(entry, 'preparation'), 'ኣደጋግማ', 'secondary')}
     ${aBtn(guided ? dayURL : stepURL(1), guided ? 'Continuous reading' : 'Prayer Mode', 'secondary')}<button data-share>Share</button></div></header>
     <article class="reader-panel novena-day">
-    ${guided ? `<p class="muted" lang="en">Step ${index} of ${steps.length}</p>
-      <progress value="${index}" max="${steps.length}" aria-label="Prayer step"></progress>` : ''}
+    ${guided ? `<div class="step-navigation">
+      <label>Step ${index} of ${steps.length} <select data-step-url>
+        ${steps.map((step, position) => `<option value="${stepURL(position + 1)}"${position + 1 === index ? ' selected' : ''}>${position + 1}. ${esc(step.title)}</option>`).join('')}
+      </select></label><progress value="${index}" max="${steps.length}" aria-label="Prayer step"></progress>
+      </div>` : ''}
     <div class="reader-text">${guided ? prayerStep(entry, day, steps[index - 1], index) : steps.map((step, i) => prayerStep(entry, day, step, i + 1)).join('')}</div>
     ${guided ? `<nav class="actions" aria-label="Prayer steps">
       ${index > 1 ? aBtn(stepURL(index - 1), '← ዝሓለፈ', 'secondary') : ''}
@@ -118,8 +123,11 @@ function guidedNovena(entry, dayNumber, mode, stepNumber) {
     ${!guided || index === steps.length ? `<div class="actions novena-completion">
       ${previous ? aBtn(novenaURL(entry, previous.day), '← Previous day', 'secondary') : ''}
       <button class="primary" data-complete="${day.day}" data-id="${esc(entry.id)}" aria-pressed="${done}">${done ? '✓ ተዛዚሙ · ምልክት ኣልዕል' : 'ጸሎት ዛዝም'}</button>
-      ${next ? aBtn(novenaURL(entry, next.day), 'Next day →', 'secondary') : ''}</div>
+      ${next ? aBtn(novenaURL(entry, next.day + (guided ? '/step/1' : '')), 'Next day →', 'secondary') : ''}</div>
+      ${completed(entry).length === entry.days.length ? '<p role="status" lang="en">All nine days completed.</p>' : ''}
       <p class="muted" lang="en">Progress is saved on this device.</p>` : ''}
+      <details class="source"><summary>መወከሲታት · Sources</summary>
+      <p><a href="${novenaURL(entry,'sources')}">Novena source and artwork acknowledgements</a></p></details>
     </article></div>`;
 }
 
