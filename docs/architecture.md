@@ -4,7 +4,7 @@ The public application is a static HTML, CSS and JavaScript site. It reuses the 
 
 ## Content contract
 
-`content/approved/library.json` contains the schema version, Tigrinya primary language, categories, collections, entries and an asset manifest. It currently has categories and zero approved entries, collections or assets. The catalogue provides the empty state from those counts.
+`content/approved/library.json` contains the schema version, Tigrinya primary language, categories, collections, entries and an asset manifest. The first release has one Novena, one prayer book, one collection and one approved artwork asset.
 
 Content and collection entries require `editorialStatus: "approved"` and `rightsStatus: "cleared"`. Preserve stable IDs, type, category and collection associations, source attribution, nested prayer references and ordered text blocks. The Novena reader uses the configured step and block lists, with shared text and per-day overrides. Retain historical IDs when publishing cleared records so existing hash routes can resolve. The private reader also uses these IDs for device-local favorites and progress.
 

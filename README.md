@@ -12,7 +12,7 @@ python build.py
 python -m http.server 8080 --bind 127.0.0.1 --directory out
 ```
 
-Open `http://127.0.0.1:8080/`. The initial public build has zero cleared devotional entries and displays an empty library. The public catalogue, search, collections, resource and Novena readers are built from HTML, CSS and JavaScript in `site/`.
+Open `http://127.0.0.1:8080/`. The first approved release contains the complete Mary, Untier of Knots Novena, the online prayer book, and the approved sacred artwork. The public catalogue, search, collections, resource and Novena readers are built from HTML, CSS and JavaScript in `site/`.
 
 | Path | Purpose |
 | --- | --- |
